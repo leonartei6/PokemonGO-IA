@@ -1,0 +1,401 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  /* Fundo inspirado no mapa noturno do Pokémon GO */
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* O cartão principal parecendo uma interface tecnológica */
+.app {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px); /* Efeito de vidro borrado */
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  margin-top: 20px;
+}
+
+.cabecalho {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(239, 68, 68, 0.6); /* Brilho vermelho suave */
+}
+
+p {
+  color: #94a3b8;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+/* Caixa de texto com formato de "pílula" igual os menus do jogo */
+textarea {
+  width: 100%;
+  padding: 20px;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fafafa;
+  font-size: 16px;
+  resize: none;
+  transition: all 0.3s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #38bdf8; /* Azul claro estilo Team Mystic ao clicar */
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+/* Botão com as cores dos menus do Pokémon GO */
+button {
+  width: 100%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  color: white;
+  border: none;
+  border-radius: 50px; /* Formato de pílula arredondada */
+  padding: 18px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 0 #047857; /* Efeito 3D no botão */
+  transition: 0.1s;
+}
+
+button:active {
+  transform: translateY(6px); /* Efeito de ser "pressionado" */
+  box-shadow: 0 0px 0 #047857;
+}
+
+/* Animação de Carregamento */
+.loading {
+  display: none;
+  margin-top: 25px;
+  color: #38bdf8;
+  font-weight: bold;
+  display: none; /* Inicia escondido */
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bolinha girando */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(56, 189, 248, 0.3);
+  border-top-color: #38bdf8;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* Área da Resposta da IA */
+.bloco-codigo {
+  background: rgba(15, 23, 42, 0.8);
+  border-left: 4px solid #ef4444; /* Barra lateral vermelha Team Valor */
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 30px;
+  width: 100%;
+  line-height: 1.6;
+  font-size: 15px;
+  display: none; /* Escondido até ter resposta */
+}
+
+.bloco-codigo.ativo {
+  display: block;
+  animation: deslizarCima 0.4s ease forwards;
+}
+
+@keyframes deslizarCima {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bloco-codigo h3 { color: #facc15; margin-bottom: 12px; } /* Amarelo Team Instinct */
+.bloco-codigo h4 { color: #38bdf8; margin-top: 20px; margin-bottom: 8px; }
+.bloco-codigo p { margin-bottom: 12px; color: #e2e8f0; }
+.bloco-codigo ul { padding-left: 20px; margin-bottom: 15px; }
+.bloco-codigo li { margin-bottom: 8px; color: #cbd5e1; }
+
+/* Container da Pokébola */
+.pokebola {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center;
+}
+
+/* A Imagem da Pokébola */
+.img-pokebola {
+  height: 120px; /* Ajustei o tamanho para não ficar gigante */
+  width: auto;
+  
+  /* [SEGREDO] Faz a animação girar a partir da base, como se estivesse no chão */
+  transform-origin: center bottom;
+  
+  /* Aplica a nova animação de balanço */
+  animation: balancoCaptura 4s ease-in-out infinite;
+}
+
+/* Animação que imita a captura do anime */
+@keyframes balancoCaptura {
+  0%   { transform: rotate(0deg) translateX(0); }
+  
+  /* Primeira tentativa: Pula para a esquerda inclinando */
+  5%   { transform: rotate(-30deg) translateX(-15px); }
+  
+  /* Volta ao centro */
+  10%  { transform: rotate(0deg) translateX(0); }
+  
+  /* Segunda tentativa: Pula para a direita inclinando */
+  15%  { transform: rotate(30deg) translateX(15px); }
+  
+  /* Volta ao centro */
+  20%  { transform: rotate(0deg) translateX(0); }
+
+  /* Terceira tentativa (mais fraca): Balanço lateral */
+  30%  { transform: rotate(-15deg) translateX(-5px); }
+  35%  { transform: rotate(0deg) translateX(0); }
+  
+  /* Pausa dramática: Fica parada simulando o suspense da captura */
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+/* Rodapé */
+.rodape {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.rodape p { color: #64748b; }
+
+.link-contato {
+  display: inline-block;
+  margin-top: 10px;
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link-contato:hover { text-decoration: underline; }
+
+/* Classe que será adicionada via JS quando a resposta chegar */
+.captura-sucesso {
+  filter: drop-shadow(0 0 20px #22c55e); /* Brilho verde de sucesso */
+  transform: scale(1.2); /* Aumenta levemente o tamanho */
+  transition: all 0.5s ease;
+}
+
+
+/* Posicionamento Lateral da Enquete */
+.poke-poll-card {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 240px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 15px;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.poke-poll-card h4 {
+  margin: 0 0 15px 0;
+  color: #facc15; /* Cor Team Instinct para o título */
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Lista com scroll para caber todos os estados */
+.poll-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Customização da barra de rolagem */
+.poll-list::-webkit-scrollbar { width: 4px; }
+.poll-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+.poll-item {
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.poll-item:hover { transform: scale(1.02); }
+
+.poll-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: #cbd5e1;
+}
+
+.bar-bg {
+  background: rgba(0, 0, 0, 0.3);
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9); /* Azul Team Mystic */
+  width: 0%;
+  transition: width 1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+/* Estilo para quando o usuário já votou */
+.voted .poll-item { cursor: default; }
+.selected-state .bar-fill { 
+  background: linear-gradient(90deg, #ef4444, #f87171); /* Vermelho Team Valor no seu voto */
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+/* Responsividade: No mobile, ela vai para baixo do app */
+@media (max-width: 900px) {
+  .poke-poll-card {
+    position: relative;
+    right: 0;
+    top: 0;
+    transform: none;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 20px;
+  }
+}
+
+/* Posicionamento Lateral das Notícias */
+.poke-news-card {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  background: rgba(15, 23, 42, 0.6); /* Fundo dark transparente */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 15px;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.poke-news-card h4 {
+  margin: 0 0 12px 0;
+  color: #22c55e; /* Verde da Pokébola que você já usa */
+  font-size: 12px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Pontinho pulsante de "Live" */
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.news-list {
+  max-height: 350px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-item {
+  text-decoration: none;
+  display: block;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 8px;
+  transition: 0.2s;
+}
+
+.news-item:hover { opacity: 0.8; }
+
+.news-title {
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.news-date {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.news-link {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 11px;
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Ajuste mobile */
+@media (max-width: 1100px) {
+  .poke-news-card {
+    position: relative;
+    left: 0;
+    top: 0;
+    transform: none;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <title>PokeGO IA</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <main class="app">
+    <div class="cabecalho">
+  <h1>PokeGO IA</h1>
+  <div class="pokebola">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Pok%C3%A9_Ball_icon.svg/960px-Pok%C3%A9_Ball_icon.svg.png"
+           alt="Pokebola" class="img-pokebola">
+  </div>
+  <p>Seu assistente de bolso para Raids, PvP e Meta Game!</p>
+</div>
+
+    <textarea rows="3" class="caixa-texto"
+      placeholder="Ex: Quais os melhores counters para o Mewtwo em Raids?"></textarea>
+
+    <button class="botao-gerar">Consultar Rotom-Dex</button>
+
+    <div class="loading">
+      <span class="spinner"></span> Carregando dados da Niantic...
+    </div>
+
+    <div class="bloco-codigo"></div>
+    
+  </main>
+
+  <div class="poke-poll-card">
+  <h4>De qual estado você joga?</h4>
+  <div id="poll-content">
+    <div class="poll-list" id="poll-list">
+      </div>
+  </div>
+</div>
+
+<div class="poke-news-card">
+  <h4><span class="dot"></span> Live Updates</h4>
+  <div id="news-list" class="news-list">
+    <div class="loading-news">Sincronizando com a rede Rotom...</div>
+  </div>
+  <a href="https://pokemongolive.com/news" target="_blank" class="news-link">Ver todas no site oficial</a>
+</div>
+
+  <footer class="rodape">
+    <p>Ajudando novos jogadores de Pokémon GO</p>
+    <p>Feito por Leonartei 💻 | 2026</p>
+    <a href="mailto:leo@email.com?subject=Contato%20Pokemon&body=Vim%20pelo%20seu%20site" class="link-contato"> 📩
+      Contato</a> |
+    <a href="https://www.linkedin.com/in/leonardo-teixeira-93bb4b347/" class="link-contato" target="_blank"
+      rel="noopener noreferrer">
+      Linkedin</a>
+  </footer>
+  <audio id="som-clique" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+  <audio id="som-sucesso" src="https://www.myinstants.com/media/sounds/pokemon-item-get.mp3"></audio>
+  <script src="script.js"></script>
+</body>
+
+</html>
